@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM, AutoModelForCausalLM
 
 # CONFIGURATION
 OUTPUT_DIR = "output"
@@ -25,6 +25,7 @@ DATASETS = {
 }
 
 MODEL_NAME = "facebook/bart-large-cnn"
+QWEN_MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 
 # Number of representative reviews for Method 3
 REPRESENTATIVE_REVIEW_COUNT = 400
@@ -34,6 +35,9 @@ EXTRACTIVE_SENTENCES = 10
 
 # Maximum tokens per BART chunk
 MAX_CHUNK_TOKENS = 850
+
+# Maximum tokens per Qwen chunk
+QWEN_MAX_CHUNK_TOKENS = 1800
 
 # COMMON WEIGHTS
 CONTENT_WEIGHT = 0.70
@@ -280,6 +284,20 @@ model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
 model.to(device)
 model.eval()
 
+# QWEN MODEL
+qwen_tokenizer = AutoTokenizer.from_pretrained(QWEN_MODEL_NAME)
+qwen_model = AutoModelForCausalLM.from_pretrained(
+    QWEN_MODEL_NAME,
+    torch_dtype=(
+        torch.float16
+        if device.type == "cuda"
+        else torch.float32
+    )
+)
+
+qwen_model.to(device)
+qwen_model.eval()
+
 # BART FUNCTIONS
 def create_chunks(texts, max_tokens=MAX_CHUNK_TOKENS):
     chunks = []
@@ -351,7 +369,7 @@ def summarize_chunk(text):
     with torch.no_grad():
         output = model.generate(
             **inputs,
-            max_length=150,
+            max_length=300,
             min_length=40,
             num_beams=4,
             length_penalty=2.0,
@@ -495,6 +513,156 @@ def weighted_tfidf_bart(reviews):
     summary = hierarchical_bart_summary(texts, label="Weighted TF-IDF + BART")
     return (summary, selected_reviews)
 
+# METHOD 4
+# WEIGHTED QWEN
+def create_qwen_chunks(texts, max_tokens=QWEN_MAX_CHUNK_TOKENS):
+    chunks = []
+    current = []
+    token_count = 0
+
+    for text in texts:
+        tokens = qwen_tokenizer.encode(
+            text,
+            add_special_tokens=False
+        )
+
+        if len(tokens) > max_tokens:
+            if current:
+                chunks.append(" ".join(current))
+                current = []
+                token_count = 0
+
+            for start in range(0, len(tokens), max_tokens):
+                token_slice = tokens[start:start + max_tokens]
+                chunks.append(
+                    qwen_tokenizer.decode(
+                        token_slice,
+                        skip_special_tokens=True
+                    )
+                )
+            continue
+
+        if token_count + len(tokens) > max_tokens:
+            if current:
+                chunks.append(" ".join(current))
+
+            current = [text]
+            token_count = len(tokens)
+        else:
+            current.append(text)
+            token_count += len(tokens)
+
+    if current:
+        chunks.append(" ".join(current))
+
+    return chunks
+
+
+def summarize_qwen_chunk(text):
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You summarize Steam game reviews. "
+                "Create a concise and balanced summary "
+                "based only on the reviews."
+            )
+        },
+        {
+            "role": "user",
+            "content": (
+                "Summarize the following reviews. "
+                "Mention the most common strengths, "
+                "weaknesses, and overall player opinion.\n\n"
+                + text
+            )
+        }
+    ]
+
+    prompt = qwen_tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True
+    )
+
+    inputs = qwen_tokenizer(
+        prompt,
+        return_tensors="pt",
+        truncation=True
+    )
+
+    inputs = {
+        key: value.to(device)
+        for key, value in inputs.items()
+    }
+
+    with torch.no_grad():
+        output = qwen_model.generate(
+            **inputs,
+            max_new_tokens=300,
+            do_sample=False,
+            pad_token_id=qwen_tokenizer.eos_token_id
+        )
+
+    generated = output[0][
+        inputs["input_ids"].shape[1]:
+    ]
+
+    return qwen_tokenizer.decode(
+        generated,
+        skip_special_tokens=True
+    ).strip()
+
+
+def hierarchical_qwen_summary(texts, label="Weighted Qwen"):
+    current_texts = texts
+    level = 1
+
+    while True:
+        chunks = create_qwen_chunks(current_texts)
+
+        print(
+            f"{label} - Level {level}: "
+            f"{len(chunks)} chunks"
+        )
+
+        summaries = []
+
+        for i, chunk in enumerate(chunks, start=1):
+            print(
+                f"{label}: "
+                f"{i}/{len(chunks)}"
+            )
+
+            summaries.append(
+                summarize_qwen_chunk(chunk)
+            )
+
+        if len(summaries) == 1:
+            return summaries[0]
+
+        current_texts = summaries
+        level += 1
+
+
+def weighted_qwen(reviews):
+    ranked_reviews = sorted(
+        reviews,
+        key=lambda review:
+            review["importance_score"],
+        reverse=True
+    )
+
+    texts = [
+        review["review"]
+        for review in ranked_reviews
+    ]
+
+    return hierarchical_qwen_summary(
+        texts,
+        label="Weighted Qwen"
+    )
+
 # MAIN EXECUTION
 os.makedirs(
     OUTPUT_DIR,
@@ -522,7 +690,7 @@ for dataset_name, file_path in DATASETS.items():
 
     # METHOD 1
     print(
-        "\n[1/3] Weighted TF-IDF Extractive"
+        "\n[1/4] Weighted TF-IDF Extractive"
     )
     start_time = time.perf_counter()
     method1_summary = (
@@ -536,7 +704,7 @@ for dataset_name, file_path in DATASETS.items():
 
     # METHOD 2
     print(
-        "\n[2/3] Weighted Full BART"
+        "\n[2/4] Weighted Full BART"
     )
 
     start_time = time.perf_counter()
@@ -549,7 +717,7 @@ for dataset_name, file_path in DATASETS.items():
 
     # METHOD 3
     print(
-        "\n[3/3] Weighted TF-IDF + BART"
+        "\n[3/4] Weighted TF-IDF + BART"
     )
     start_time = time.perf_counter()
     (
@@ -559,6 +727,18 @@ for dataset_name, file_path in DATASETS.items():
         reviews
     )
     method3_runtime = (time.perf_counter() - start_time)
+
+    # METHOD 4
+    print(
+        "\n[4/4] Weighted Qwen"
+    )
+    start_time = time.perf_counter()
+    method4_summary = weighted_qwen(
+        reviews
+    )
+    method4_runtime = (
+        time.perf_counter() - start_time
+    )
 
     # STORE RESULTS
     results[dataset_name] = {
@@ -623,6 +803,22 @@ for dataset_name, file_path in DATASETS.items():
 
             "summary":
                 method3_summary
+        },
+
+        "weighted_qwen": {
+            "method":
+                "Weighted Qwen",
+            "model":
+                QWEN_MODEL_NAME,
+            "reviews_used":
+                total_reviews,
+            "runtime_seconds":
+                round(
+                    method4_runtime,
+                    3
+                ),
+            "summary":
+                method4_summary
         }
     }
 
@@ -652,6 +848,10 @@ for dataset_name, file_path in DATASETS.items():
     print(
         f"Method 3 runtime: "
         f"{method3_runtime:.2f}s"
+    )
+    print(
+        f"Method 4 runtime: "
+        f"{method4_runtime:.2f}s"
     )
 print("ALL GAMES COMPLETED")
 print(f"Results saved to: {OUTPUT_FILE}")
