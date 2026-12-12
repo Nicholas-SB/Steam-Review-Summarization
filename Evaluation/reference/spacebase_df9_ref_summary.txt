@@ -1,0 +1,34 @@
+Spacebase DF-9 is overwhelmingly not recommended, with only 6 of 50 reviews (12%) positive. Reviewers widely warn others to stay away and not buy it.
+
+Despite the backlash, many reviewers acknowledge that the game has a promising premise, strong start, or clear potential. Several also find the core gameplay fun or relaxing, at least briefly, while two note that it is worth playing when bought at a deep discount.
+
+Many reviewers criticize the game for being abandoned and pushed out of Early Access in an unfinished state. Many also single out Double Fine and Tim Schafer for mismanagement, broken promises, or a cash-grab approach, urging others to boycott the studio. Many report severe bugs and glitches that leave the game broken or unplayable, while several cite poor value for the asking price and a lack of content or features. Several also fault the dismal colonist AI and lack of direct unit control, leaving crewmates unresponsive.
+
+---
+
+Final Standalone Method Notes: Spacebase DF-9
+Sample Source: Evaluation/reference/spacebase_df9_ref_sample.csv, stratified, random_state=42 (50 reviews total: 6 recommended=True, 44 recommended=False).
+
+Read & Tally (each review counted at most once per theme):
+
+Minority side (Praises, ≥2 cutoff): Promising premise, strong start, or clear potential (9: rows 7, 10, 14, 19, 28, 30, 35, 39, 41; row 8 excluded as weak support), fun / enjoyable / relaxing gameplay, at least briefly (7: rows 3, 7, 35, 44, 45, 46, 47), worth buying at a deep discount (2: rows 44, 48), nice music & scenery (1: row 44), open/challenging design (1: row 45), bug-free experience (1: row 48).
+
+Majority side (Complaints, ≥5 cutoff): Abandoned / unfinished / pushed out of Early Access incomplete (25: rows 0, 1, 2, 3, 5, 6, 7, 11, 14, 15, 20, 21, 22, 24, 25, 29, 34, 35, 37, 38, 39, 41, 44, 45, 49), criticism of the developer for mismanagement, broken promises, or cash-grabbing (14 total: named as Double Fine / Tim Schafer in 10 [rows 7, 13, 14, 21, 25, 26, 27, 29, 32, 38]; unnamed as devs/company/publisher in 4 [rows 0, 2, 3, 34]), severe bugs, glitches, & broken/unplayable state (11: rows 1, 6, 7, 21, 24, 31, 36, 38, 39, 42, 43), poor value for the asking price / waste of money (8: rows 18, 23, 25, 29, 30, 36, 38, 42; row 44 excluded because "maybe not worth 9,99" is hedged within a positive sale review), lack of content or shallow features (8: rows 1, 6, 7, 20, 23, 29, 38, 39), dismal colonist AI, lack of unit control, & unresponsive commands (8: rows 7, 10, 12, 35, 38, 39, 40, 46), sudden colonist deaths / overpowered raiders (4: rows 9, 10, 35, 39), clunky UI / controls / camera (3: rows 8, 19, 23).
+
+Cutoff & Inclusion Rules:
+
+Theme thresholds: If neither side is above 60% of the sample, both sides use a ≥2 review cutoff; otherwise, the majority side uses ≥5 reviews (10%) and the minority side uses ≥2 reviews. Because negative reviews exceed 60% (88%), complaints require ≥5 reviews and praises require ≥2 reviews, excluding complaints below 5 (sudden deaths / overpowered raiders [4], clunky UI / controls / camera [3]) and praises below 2 (music & scenery [1], open/challenging design [1], bug-free experience [1]).
+
+Sub-theme details: Specific details from individual reviews are included when they elaborate on a theme meeting the cutoff (e.g., relaxing gameplay within fun gameplay; boycotts and cash-grabbing within developer criticism; unresponsive crewmates within colonist AI and lack of unit control).
+
+Brief hype, blank, & bare insult reviews: Short generic or non-thematic reviews without specific thematic claims (e.g., "you double fine" [row 4], "This steaming pile of..." [row 16], "graphics are" [row 17], "Dont buy it, just pirate it." [row 33]) count toward the overall recommendation share and "do not buy" verdict takeaway only, and are excluded from thematic praise and complaint counts.
+
+Ranking, Quantifiers & Balance:
+
+Themes are ordered strictly from highest to lowest review count within each paragraph, with no theme repeated across paragraphs.
+
+Quantifier scale: many (≥9), several (5–8), a few (3–4), two (2).
+
+Paragraph length follows the number of qualifying themes per side within the 120–200 word target, using present tense throughout and no em dashes.
+
+Exact Word Counts: 25 (verdict) / 44 (praises) / 86 (complaints) = 155 words total.

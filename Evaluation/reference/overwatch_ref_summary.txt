@@ -1,0 +1,35 @@
+Overwatch receives mixed reviews, with 26 of 50 reviews (52%) positive. Several reviewers express an ironic love-hate relationship with the game.
+
+Several reviewers praise the core gameplay as genuinely fun, particularly when playing casually, in close matches, or with a coordinated group of friends. Two reviewers also highlight appealing new heroes.
+
+Complaints cover a wider range of issues and center most often on bad teammates, with several reviewers citing trolling, poor teamwork, and toxicity. Several also report server disconnects or crashes. A few criticize poor matchmaking, citing one-sided stomps and skill gaps, while a few describe the game as stressful, draining, or addictive. A few also fault aggressive monetization, including overpriced skins and battle pass changes, and a few criticize Blizzard as a company. Two lament abandoned PvE promises, and two object to hero changes.
+
+---
+
+Final Standalone Method Notes: Overwatch
+
+Sample Source: Evaluation/reference/overwatch_ref_sample.csv, stratified, random_state=42 (50 reviews total: 26 recommended=True, 24 recommended=False).
+
+Read & Tally (each review counted at most once per theme):
+
+Praises (≥2 cutoff, neither side above 60%): Fun / enjoyable gameplay, especially casually, in close matches, or with a coordinated group of friends (6: rows 6, 7, 23, 25, 26, 36), appealing new heroes (2: rows 26, 44), free-to-play model with no need to spend money (1: row 25), improved PvP state (1: row 29), better than Marvel Rivals (1: row 48).
+
+Complaints (≥2 cutoff): Bad teammates / trolling, lack of teamwork, & toxicity (6: rows 2, 11, 13, 23, 36, 47), server disconnects & crashes (5: rows 2, 6, 13, 16, 18), poor matchmaking / one-sided stomps & skill gaps (4: rows 2, 10, 17, 23), stressful, draining, or addictive gameplay (4: rows 11, 12, 38, 49), aggressive monetization / overpriced skins & battle pass changes (4: rows 4, 9, 38, 47), criticism of Blizzard as a company (3: rows 2, 4, 23), abandoned PvE promises (2: rows 4, 29), unwanted hero changes (2: rows 3, 42), long queue times (1: row 20), 5v5 / worse than classic Overwatch (1: row 4).
+
+Cutoff & Inclusion Rules:
+
+Theme thresholds: If neither side is above 60% of the sample, both sides use a ≥2 review cutoff; otherwise, the majority side uses ≥5 reviews (10%) and the minority side uses ≥2 reviews. Applying ≥2 to both sides here excludes single-review mentions (free-to-play model [1], improved PvP [1], Marvel Rivals comparison [1], queue times [1], and 5v5/classic Overwatch [1]).
+
+Sub-theme details: Specific details from individual reviews are included when they elaborate on a theme meeting the cutoff (e.g., playing casually, close matches, or with friends within fun gameplay; trolling, poor teamwork, and toxicity within bad teammates; one-sided stomps and skill gaps within matchmaking; overpriced skins and battle pass changes within monetization).
+
+Brief hype, blank, & short ironic reviews: One-line generic praises/insults (e.g., "FUN GAME" [row 0], "good game" [rows 24, 34], "Terrible game" [row 21], "this game is buns" [row 8]), non-thematic entries (e.g., "OwOwatch", "Winston", blank/song-lyric posts), and short ironic meme reviews without concrete thematic complaints (e.g., "I hate this game" [rows 31, 33, 39], "makes you suffer" [row 28], "substance abuse" [row 32], "no huzz" [row 35]) count toward the overall recommendation share and the ironic love-hate observation in the verdict only, and are excluded from thematic praise and complaint counts.
+
+Ranking, Quantifiers & Balance:
+
+Themes are ordered strictly from highest to lowest review count within each paragraph, with no theme repeated across paragraphs (the ironic love-hate pattern is confined to the verdict).
+
+Quantifier scale: many (≥9), several (5–8), a few (3–4), two (2).
+
+Paragraph length follows the number of qualifying themes per side within the 120–200 word target, using present tense throughout, consistent game naming ("Overwatch"), and no em dashes.
+
+Exact Word Counts: 21 (verdict) / 30 (praises) / 84 (complaints) = 135 words total.

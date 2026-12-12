@@ -1,0 +1,35 @@
+Clair Obscur: Expedition 33 is overwhelmingly recommended, with 46 of 50 reviews (92%) positive. Reviewers call it a standout title and a masterpiece.
+
+Reviewers most often praise the gripping story and plot twists, closely followed by the beautiful visuals and distinctive art direction. Many players also highlight the engaging turn-based combat, especially its active parry and dodge mechanics, alongside the memorable soundtrack. Several reviewers emphasize the lovable cast, strong emotional impact, and well-deserved Game of the Year and award recognition.
+
+Negative feedback is limited to a small minority. A few reviewers criticize the ending and Act 3, calling the late-game shift disjointed or harmful to the earlier tone, while a few dislike the timing-based QTE and parry mechanics for being repetitive or overly dominant. Two report frequent crashes, and two mention the AI controversy.
+
+---
+
+Final Standalone Method Notes: Clair Obscur: Expedition 33
+
+Sample Source: Evaluation/reference/clair_obscur_ref_sample.csv, stratified, random_state=42 (50 reviews total: 46 recommended=True, 4 recommended=False).
+
+Read & Tally (each review counted at most once per theme):
+
+Majority side (Praises, ≥5 cutoff): Story / plot twists (23: rows 4, 5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 20, 22, 25, 27, 28, 29, 31, 36, 37, 42, 46, 47), beautiful visuals / art direction / world design (20: rows 0, 2, 5, 8, 10, 15, 17, 18, 20, 24, 25, 28, 29, 31, 34, 36, 38, 42, 46, 49), combat / parry-dodge gameplay (20: rows 5, 7, 8, 15, 16, 17, 18, 20, 21, 25, 27, 28, 29, 31, 34, 36, 37, 38, 42, 46), music / soundtrack (14: rows 3, 7, 8, 10, 15, 18, 20, 21, 27, 28, 31, 34, 46, 49), characters / cast (8: rows 13, 17, 27, 28, 31, 37, 38, 47), emotional impact (6: rows 1, 13, 18, 24, 28, 41; row 33 excluded as a meme review), awards / Game of the Year recognition (5: rows 26, 27, 29, 31, 37), winning over non-JRPG/turn-based fans (4: rows 21, 25, 27, 38), build customization / depth (2: rows 7, 20), voice acting (2: rows 15, 18), European-inspired setting (1: row 25).
+
+Minority side (Complaints, ≥2 cutoff): Ending / Act 3 pacing & tone shift (4: rows 1, 31, 42, 49), QTE / parry-dodge timing mechanics being repetitive or overly dominant (4: rows 0, 2, 31, 49), frequent crashes (2: rows 3, 20), AI controversy (2: rows 27, 36), short length (1: row 34).
+
+Cutoff & Inclusion Rules:
+
+Theme thresholds: If neither side is above 60% of the sample, both sides use a ≥2 review cutoff; otherwise, the majority side uses ≥5 reviews (10%) and the minority side uses ≥2 reviews. Because positive reviews exceed 60% (92%), praises require ≥5 reviews and complaints require ≥2 reviews, excluding praises below 5 (JRPG/turn-based converts [4], build customization/depth [2], voice acting [2], European setting [1]) and complaints below 2 (short length [1]).
+
+Sub-theme details: Specific details from individual reviews are included when they elaborate on a theme meeting the cutoff (e.g., plot twists within story and parry/dodge within combat).
+
+Brief hype reviews: One-word or pure hype/meme reviews (e.g., "cinema", "10/10", "GOAT", "amazing", row 33) count toward the overall recommendation share and the verdict only, and are excluded from thematic praise and complaint counts.
+
+Ranking, Quantifiers & Balance:
+
+Themes are ordered strictly from highest to lowest review count within each paragraph, with no theme repeated across paragraphs.
+
+Quantifier scale: many (≥9), several (5–8), a few (3–4), two (2).
+
+Paragraph length follows the number of qualifying themes per side within the 120–200 word target, using present tense throughout and no em dashes.
+
+Exact Word Counts: 23 (verdict) / 57 (praises) / 54 (complaints) = 134 words total.
