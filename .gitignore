@@ -18,8 +18,8 @@ huggingface/
 .DS_Store
 Thumbs.db
 
-# Generated output
-output/*.json
+# Generated output (summaries, evaluation results)
+output/
 
-# Optional: raw datasets
-# data/raw/*.csv
+# Survey answer key: keep private
+Evaluation/survey_key.csv
