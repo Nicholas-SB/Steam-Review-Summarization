@@ -1,0 +1,119 @@
+{
+    "clair_obscur": {
+        "dataset": {
+            "reviews_analyzed": 1889,
+            "recommended": 1734,
+            "not_recommended": 155
+        },
+        "weighting": {
+            "content_representativeness": 0.7,
+            "playtime": 0.2,
+            "helpfulness": 0.1
+        },
+        "weighted_tfidf": {
+            "method": "Weighted TF-IDF Extractive",
+            "reviews_used": 1889,
+            "runtime_seconds": 0.064,
+            "summary": "10/10 GAME for a non turn based combat fan, this is amazing , the story is enough to make you play the whole game. Great game with a good story. everything about it game play, the characters, the story, the music, it's just amazing. The only game that made me cry. If you wish for a good parry game, play Sekiro, it's a really good game, one of the best, and it actually fits with the parry mechanic, and if your into strategy, play ANY other game. this is a good game with great music and story one of the best games i ever played while my pc is not that good but the graphics and the world on medium was very good and very beautiful and the gameplay at first i dont like it i but after going further in the game i enjoyed the gameplay and the story was amazing like i thought it will be good but it was amazing from the start to the end i enjoyed it very much \ngameplay 7/10\nending 10/10\nstory 9/10\nthe world 8/10\ncharacters 9/10\noverall 9/10 The story and main gameplay loop were very well made, (ALSO THE OPTIMIZATION IS SOME OF THE BEST I'VE SEEN IN A LONG TIME) I genuinely think this game should be used to teach people proper game design, amazing story, amazing pacing, and even though I don't prefer turn-based combat, this game definitely executed it well, though I did think some mechanics weren't necessary introductions but overall, the game itself very well made, I have not played a game that was entertaining the entire time I was playing it in a VERY long time a lot of games have a good story but ruin it with unneeded filler that should just be side content, this games story is as straight forward as it gets with ZERO filler which I appreciated. This is a game for you. The story is the best story i`ve ever played, the art and music is beautiful and i love the combat even though im not a fan of turn-based games in general."
+        },
+        "weighted_full_bart": {
+            "method": "Weighted Full BART",
+            "model": "facebook/bart-large-cnn",
+            "reviews_used": 1889,
+            "runtime_seconds": 217.007,
+            "summary": "Clair Obscur is hands-down the best narrative-driven game Ive played in years. English voice acting is on another level, and the characters will stay with you long after you finish the boss. Combat is fun, but can be frustrating and grindy when playing on hardest difficulty."
+        },
+        "weighted_tfidf_bart": {
+            "method": "Weighted TF-IDF + BART",
+            "model": "facebook/bart-large-cnn",
+            "reviews_used": 400,
+            "runtime_seconds": 105.311,
+            "summary": "Clair Obscur: Expedition 33 (COE33) has fully earned the award of Game of the Year 2025. Stunning art, incredible music, and a brilliant turn-based combat system make this an easy recommendation. The writing is phenomenal and the characters feel so genuine that you don't even realize your attachment to them until their loved ones die."
+        },
+        "weighted_qwen": {
+            "method": "Weighted Qwen",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "reviews_used": 1889,
+            "runtime_seconds": 659.189,
+            "summary": "### Summary:\n\n**Strengths:**\n- **High-Quality Graphics**: Stunning visuals that set it apart from others.\n- **Engaging Story**: Compelling narrative with emotional depth.\n- **Exceptional Music**: Memorable soundtrack enhancing immersion.\n- **Innovative Combat**: Dynamic turn-based combat mechanics.\n- **Rich World**: Detailed environment with rich lore.\n- **Well-Done Characters**: Well-developed characters with complex backstories.\n\n**Weaknesses:**\n- **Technical Issues**: Bugs and glitches causing frustration.\n- **Poor AI**: Inconsistent enemy behavior affecting gameplay.\n- **Save System Problems**: Save data loss impacting replayability.\n- **Overhyped Expectations**: Unrealistic demands met by the game's execution.\n\n**Overall Opinion:**\n- **Positive**: Most players appreciate the high-quality graphics, engaging story, and well-done characters.\n- **Negative**: Frustration arises from technical issues, poor AI, save system problems, and overhyped expectations.\n- **Recommendation**: Buy the game as it has strong positives, though consider saving money due to frequent bugs and save system issues."
+        }
+    },
+    "overwatch": {
+        "dataset": {
+            "reviews_analyzed": 1718,
+            "recommended": 888,
+            "not_recommended": 830
+        },
+        "weighting": {
+            "content_representativeness": 0.7,
+            "playtime": 0.2,
+            "helpfulness": 0.1
+        },
+        "weighted_tfidf": {
+            "method": "Weighted TF-IDF Extractive",
+            "reviews_used": 1718,
+            "runtime_seconds": 0.03,
+            "summary": "DO NOT PLAY THIS GAME I play this game so much i hate it do not play this game. Just a fun game all around. i like this game sometimes will i still play this game? this game is not balance at all ,Don't play this game. I'm done with this game. do NOT play this game Overwatch is a good game"
+        },
+        "weighted_full_bart": {
+            "method": "Weighted Full BART",
+            "model": "facebook/bart-large-cnn",
+            "reviews_used": 1718,
+            "runtime_seconds": 93.671,
+            "summary": "This game is hell overwatch 1 was better :0 but this is a good stand-in its just good this game is very bad i dont like it and i don't like to play it and the heroes are unbalanced and i get bad teamates every games Baited to play this trash of a game. Worst game by far, 150 hours wasted to nothing."
+        },
+        "weighted_tfidf_bart": {
+            "method": "Weighted TF-IDF + BART",
+            "model": "facebook/bart-large-cnn",
+            "reviews_used": 400,
+            "runtime_seconds": 46.039,
+            "summary": "Kiriko, jetpack cat, sojourn, bastion, mauga, ram, dmon have all been the best characters since their release. Every game in emerald and diamond feels like a coin toss; you either win really hard or lose really bad. The people at competitive are toxic most of the time."
+        },
+        "weighted_qwen": {
+            "method": "Weighted Qwen",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "reviews_used": 1718,
+            "runtime_seconds": 204.133,
+            "summary": "### Summary\n\n**Strengths:**\n1. **Engaging Gameplay:** The game offers an exciting and immersive experience that caters to both casual and competitive players.\n2. **Diverse Characters:** A wide range of characters provides endless options for customization and strategy.\n3. **Practice Sessions:** The game includes ample opportunities for practice, allowing players to hone their skills.\n4. **High-Quality Graphics:** Stunning visuals enhance the gaming experience.\n\n**Weaknesses:**\n1. **Ranked System:** The ranking system can be frustrating due to the difficulty of finding appropriate opponents.\n2. **Cosmetic Purchases:** Expensive cosmetic items add to the financial burden and may not provide significant value.\n3. **Server Performance:** Frequent lags and crashes affect the smoothness of gameplay.\n4. **Community Environment:** A toxic and hostile community atmosphere can detract from the overall experience.\n5. **Limited Progression Paths:** The game lacks meaningful progression and achievements, making it feel stagnant.\n\n**Overall Player Opinion:**\n- **Positive:** Many players enjoy the game's variety and engaging gameplay, though they also face frustrations with the ranked system and toxic community.\n- **Negative:** Players express dissatisfaction with the ranked system, high costs, and toxic community dynamics. They also note the lack of meaningful progression and the high price of cosmetics.\n- **Mixed:** Some players appreciate the nostalgic appeal and the effort put into reviving the game but find it frustrating due to the toxic environment and limited progression"
+        }
+    },
+    "spacebase_df9": {
+        "dataset": {
+            "reviews_analyzed": 1963,
+            "recommended": 225,
+            "not_recommended": 1738
+        },
+        "weighting": {
+            "content_representativeness": 0.7,
+            "playtime": 0.2,
+            "helpfulness": 0.1
+        },
+        "weighted_tfidf": {
+            "method": "Weighted TF-IDF Extractive",
+            "reviews_used": 1963,
+            "runtime_seconds": 0.065,
+            "summary": "The game is FULL of these. This game was abandoned by Double Fine while in Early Access. DO NOT BUY THIS GAME \nDon't play this game. Out of 5 I'd give this game a 3. Why is this game even still here? However this game will be my last with them. I can't get anywhere in this game. This game should not be. This game made me never buy another Double Fine game again. Do not buy this game or any early access game, or any game from this game studio."
+        },
+        "weighted_full_bart": {
+            "method": "Weighted Full BART",
+            "model": "facebook/bart-large-cnn",
+            "reviews_used": 1963,
+            "runtime_seconds": 204.937,
+            "summary": "This game is completely unfinished. It has several bugs and no endgame. Only play if you're okay with modding the game. The game is still not available on Steam. Wait for a sale if you want to buy it."
+        },
+        "weighted_tfidf_bart": {
+            "method": "Weighted TF-IDF + BART",
+            "model": "facebook/bart-large-cnn",
+            "reviews_used": 400,
+            "runtime_seconds": 86.905,
+            "summary": "This game is completely unfinished. It has several bugs and no endgame. If you've come here looking for a game, you won't find one. Wait for a sale if you want to buy it."
+        },
+        "weighted_qwen": {
+            "method": "Weighted Qwen",
+            "model": "Qwen/Qwen2.5-1.5B-Instruct",
+            "reviews_used": 1963,
+            "runtime_seconds": 424.873,
+            "summary": "The review summarizes that the game has several notable aspects:\n\n1. **Strengths:**\n   - Engaging gameplay\n   - Community involvement\n   - Customizable options\n\n2. **Weaknesses:**\n   - Incomplete development (abandoned midway)\n   - High cost ($9.99)\n   - Frequent technical issues\n   - Poor quality control\n   - Developer abandonment\n\n3. **Overall Player Opinion:**\n   - Positive aspects include some enjoyment of the unique concept and community involvement.\n   - Negative aspects involve disappointment due to unfinished state, high cost, frequent bugs, lack of proper finishing touches, and unresolved balance problems.\n   - Players generally regret their purchase decisions and recommend against buying the game.\n\nThe review highlights both positive and negative points, indicating a mixed reception but primarily focusing on the shortcomings of the game."
+        }
+    }
+}

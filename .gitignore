@@ -18,8 +18,5 @@ huggingface/
 .DS_Store
 Thumbs.db
 
-# Generated output (summaries, evaluation results)
-output/
-
 # Survey answer key: keep private
 Evaluation/survey_key.csv
